@@ -3,8 +3,13 @@ FROM continuumio/miniconda3
 WORKDIR /home/app
 
 RUN apt-get update
-RUN apt-get install nano unzip
-RUN apt install curl -y
+RUN apt-get install -y nano unzip curl
+
+# 👉 Dépendances nécessaires pour psycopg2
+RUN apt-get update && apt-get install -y \
+    libpq-dev \
+    gcc \
+    python3-dev
 
 RUN curl -fsSL https://get.deta.dev/cli.sh | sh
 
@@ -21,3 +26,4 @@ CMD ["bash","-lc","mlflow server --host 0.0.0.0 --port ${PORT} \
   --serve-artifacts \
   --allowed-hosts ${MLFLOW_ALLOWED_HOSTS} \
   --cors-allowed-origins ${MLFLOW_CORS_ALLOWED_ORIGINS}"]
+
