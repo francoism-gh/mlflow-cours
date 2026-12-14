@@ -27,6 +27,5 @@ CMD ["bash","-lc","mlflow server \
   --host 0.0.0.0 \
   --port ${PORT} \
   --backend-store-uri ${BACKEND_STORE_URI} \
-  --default-artifact-root ${ARTIFACT_STORE_URI} \
-  --serve-artifacts"]
+  --default-artifact-root ${ARTIFACT_STORE_URI}"]
 
