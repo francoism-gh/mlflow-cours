@@ -23,9 +23,11 @@ RUN pip install --no-cache-dir -r /requirements.txt
 COPY . .
 
 # Lancer MLflow
-CMD ["bash","-lc","mlflow server \
+CMD ["bash","-lc","mlflow db upgrade ${BACKEND_STORE_URI} && mlflow server \
   --host 0.0.0.0 \
   --port ${PORT} \
   --backend-store-uri ${BACKEND_STORE_URI} \
-  --default-artifact-root ${ARTIFACT_STORE_URI}"]
-
+  --default-artifact-root ${ARTIFACT_STORE_URI} \
+  --no-serve-artifacts \
+  --allowed-hosts mlflow-cours.onrender.com \
+  --workers 1"]
